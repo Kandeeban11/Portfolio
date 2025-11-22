@@ -1,0 +1,308 @@
+/* --- Global Styles --- */
+/* Corrected .body to target the actual body tag */
+body {
+    /* Changed font to a modern sans-serif stack */
+    font-family: 'Poppins', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Lighter, softer background for better contrast */
+    background-color: #f4f7f9;
+    color: #333; /* Darker default text color */
+    line-height: 1.6;
+    scroll-behavior: smooth; /* Smooth scrolling for nav links */
+}
+
+/* Corrected a typo from the original CSS and applied standard max-width logic */
+.content {
+    max-width: 1000px; /* Increased max-width for sections */
+    margin: 0 auto;
+    padding: 0 20px; /* Added horizontal padding */
+}
+
+.section {
+    /* Used consistent vertical padding */
+    padding: 80px 0; 
+}
+
+/* --- Typography & Headings --- */
+h2 {
+    font-family: 'Montserrat', sans-serif; /* A bolder font for headings */
+    text-align: center;
+    /* A professional, vibrant primary color */
+    color: #007bff; 
+    margin-bottom: 40px;
+    font-size: 2.5em; /* Larger heading size */
+    /* Subtle underline effect */
+    display: block; 
+    position: relative;
+}
+
+/* Creative underline animation */
+h2::after {
+    content: '';
+    display: block;
+    width: 60px; /* Line length */
+    height: 3px;
+    background-color: #007bff;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+h3 {
+    color: #2c3e50; /* Darker, more prominent title color */
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5em;
+    margin-top: 0;
+}
+
+p {
+    color: #555;
+    font-family: inherit;
+    font-size: 1.1em; /* Slightly larger paragraph text */
+    text-align: center;
+    max-width: 700px; /* Constrain paragraph width for better readability */
+    margin: 15px auto 20px; 
+}
+
+li {
+    color: #555;
+    font-family: inherit;
+    font-size: 1em;
+}
+
+/* --- Header & Navigation --- */
+header {
+    background-color: #ffffff;
+    /* More pronounced, softer shadow */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Increased padding for visual space */
+    padding: 15px 40px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    color: #007bff;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px; /* Increased gap */
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600; /* Medium weight */
+    position: relative;
+    padding-bottom: 5px; /* Space for the hover effect */
+}
+
+/* Creative hover effect: slide-in underline */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #007bff;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #007bff;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+
+/* --- Project Section --- */
+.project-grid {
+    display: grid;
+    /* Adjusted minmax for better flexibility on tablets/desktops */
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px; /* Increased gap */
+    padding: 0 20px;
+}
+
+.project-card {
+    background-color: #ffffff;
+    border-radius: 12px; /* Softer rounded corners */
+    /* Enhanced box shadow for a 'lifting' effect */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 30px;
+    text-align: center;
+    border-left: 5px solid transparent; /* Prepare for hover border */
+}
+
+/* Hover effect: lift and highlight */
+.project-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    border-left-color: #007bff; /* Primary color highlight */
+}
+
+.project-card h3 {
+    color: #007bff;
+    margin-bottom: 10px;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    background-color: #007bff;
+    color: #fff;
+    padding: 12px 25px; /* Slightly larger button */
+    text-decoration: none;
+    border-radius: 30px; /* Pill shape */
+    margin-top: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    border: 2px solid #007bff; /* Solid border for contrast */
+    transition: background-color 0.3s, transform 0.1s, border-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px); /* Slight lift on hover */
+    border-color: #0056b3;
+}
+
+/* --- Skills Section --- */
+.skills-list {
+    list-style: none;
+    text-align: center;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.skills-list li {
+    background-color: #e9ecef;
+    /* Use a light blue accent instead of plain gray */
+    background-color: #dbeaff; 
+    color: #007bff;
+    /* Removed inline-block to use flexbox for centering */
+    padding: 12px 20px;
+    margin: 8px; /* Slightly larger margin */
+    border-radius: 5px; /* Squared off corners for a modern look */
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: background-color 0.3s;
+}
+
+.skills-list li:hover {
+    /* Highlight skill on hover */
+    background-color: #007bff; 
+    color: white;
+}
+
+/* --- Contact Section & Social Links --- */
+#contact {
+    /* Add a subtle background color to make the contact section stand out */
+    background-color: #ffffff;
+}
+
+.social-links {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.social-btn {
+    /* Inherit button styles for consistency */
+    display: inline-block;
+    background-color: #333; /* Darker button for secondary action */
+    color: #fff;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    margin: 0 10px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.1s;
+    border: 2px solid #333;
+}
+
+.social-btn:hover {
+    background-color: #007bff;
+    border-color: #007bff;
+    transform: translateY(-2px);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    background-color: #333;
+    color: #f4f7f9;
+    font-size: 0.9em;
+    margin-top: 40px;
+}
+.hero {
+    height: 100vh;
+    background-image: url("../images/6931375.jpg");  /* your image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+/* Dark overlay */
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.45);
+    z-index: 1;
+}
+
+/* Content stays on top */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 700px;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    line-height: 1.6;
+}
